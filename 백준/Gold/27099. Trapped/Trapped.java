@@ -2,7 +2,7 @@ import java.util.*;
 import java.io.*;
 
 public class Main {
-    static int n,m;
+    static int N,M;
     
     static int[] dx = new int[]{0,0,1,-1};
     static int[] dy = new int[]{1,-1,0,0};
@@ -19,7 +19,7 @@ public class Main {
     }
     
     static boolean inRange(int x, int y){
-        return !(x<0 || x>=n || y<0 || y>=m);    
+        return !(x<0 || x>=N || y<0 || y>=M);    
     }
 
     static int getReachableCount(int x, int y){
@@ -30,7 +30,7 @@ public class Main {
         Loc now;
         int nx,ny,mx,my;
 
-        int cnt = 1;
+        int cnt = 0;
         
         while(!q.isEmpty()){
             now = q.poll();
@@ -39,16 +39,16 @@ public class Main {
                 nx = now.x+dx[i];
                 ny = now.y+dy[i];
 
-                mx = now.x*2+1+dx[i];
-                my = now.y*2+1+dy[i];
-                
-                if(!inRange(nx,ny) || map[mx][my]!=' ' || v[nx][ny]){
+                if(!inRange(nx,ny) || map[nx][ny] !=' ' || v[nx][ny]){
                     continue;
                 }
 
                 v[nx][ny] = true;
                 q.add(new Loc(nx,ny));
-                cnt++;
+
+                if(nx%2!=0 && ny%2!=0){
+                    cnt++;
+                }
             }
         }
 
@@ -62,14 +62,14 @@ public class Main {
 
         st = new StringTokenizer(br.readLine()," ");
 
-        n = Integer.parseInt(st.nextToken());
-        m = Integer.parseInt(st.nextToken());
+        int n = Integer.parseInt(st.nextToken());
+        int m = Integer.parseInt(st.nextToken());
 
-        int N = 2*n+1;
-        int M = 2*m+1;
+        N = 2*n+1;
+        M = 2*m+1;
         
         map = new char[N][M];
-        v = new boolean[n][m];
+        v = new boolean[N][M];
         
         char[] row;
 
@@ -93,22 +93,22 @@ public class Main {
         q = new LinkedList<>();
         
         for(int i = 1;i<N;i+=2){
-            if(map[i][0] == ' ' && !v[i/2][0]){
-                answer -= getReachableCount(i/2,0);
+            if(map[i][0] == ' ' && !v[i][0]){
+                answer -= getReachableCount(i,0);
             }
             
-            if(map[i][M-1] == ' ' && !v[i/2][m-1]){
-                answer -= getReachableCount(i/2,m-1);
+            if(map[i][M-1] == ' ' && !v[i][M-1]){
+                answer -= getReachableCount(i,M-1);
             }
         }
         
         for(int i = 1;i<M;i+=2){
-            if(map[0][i] == ' ' && !v[0][i/2]){
-                answer -= getReachableCount(0,i/2);
+            if(map[0][i] == ' ' && !v[0][i]){
+                answer -= getReachableCount(0,i);
             }
             
-            if(map[N-1][i] == ' ' && !v[n-1][i/2]){
-                answer -= getReachableCount(n-1,i/2);
+            if(map[N-1][i] == ' ' && !v[N-1][i]){
+                answer -= getReachableCount(N-1,i);
             }
         }
 
